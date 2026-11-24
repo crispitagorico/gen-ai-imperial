@@ -10,31 +10,23 @@ How can we learn a distribution from data and draw new samples from it? We will 
 
 We will start with two ways a sampling problem can arise. Sometimes we know a density up to a normalising constant. Sometimes we have only observations and want to generate new ones like them. We will use histograms, kernel density estimation, and maximum likelihood to see how a density can be fitted, then look at rejection sampling. In high dimension, nearby observations and accepted proposals can both be rare. This will motivate a sampler that uses the local slope of the density.
 
-### 2. Langevin dynamics and the score
+### 2. Langevin dynamics
 
 We will build that sampler using the score $\nabla\log\mu$, which points towards higher density and is independent of the normalising constant. Adding Brownian noise to motion along the score gives the Langevin diffusion. We will show that it preserves the target distribution and see, in a Gaussian example, how discretising it introduces bias. When we have only data, we will learn the score using score matching and denoising score matching.
 
-### 3. Convergence of the Langevin diffusion and of ULA
+### 3. Noising and time reversal
 
-Once we have a Langevin sampler, we will ask how long to run it and how small to make its steps. We will show that two diffusions driven by the same noise move closer together when the potential is strongly convex. We will also use the Fokker–Planck equation to study convergence in relative entropy and chi-squared divergence. For the discretised sampler, we will separate the error from stopping early, the bias from taking finite steps, and the effect of using an estimated score. Slowly mixing targets with separated modes will motivate a different approach.
+We will use the Ornstein–Uhlenbeck process to gradually turn data into Gaussian noise. Tweedie’s formula explains the drift of the reverse process and how a network trained to predict noise can provide the score needed by the sampler. We will also state the time-reversal formula for general diffusions with noise that depends only on time. The [time reversal notebook](code/time_reversal.ipynb) compares Langevin dynamics and reverse OU on a two-component mixture.
 
-### 4. Noising and time reversal
-
-To handle separated modes, we will use the Ornstein–Uhlenbeck process to add Gaussian noise gradually. The modes begin to overlap and the distribution approaches a standard Gaussian. We will then derive the equation that runs this process backwards. Its drift depends on the score of the noised data at each time, which we can learn by denoising regression using Tweedie’s formula. This gives a way to generate data by starting from Gaussian noise and progressively removing it.
-
-### 5. Convergence of diffusion models
-
-The reverse process gives an ideal sampler. We will now ask how close a practical implementation comes to it. The implementation starts from a standard Gaussian, uses an estimated score, and runs in discrete steps. We will use Girsanov’s theorem to connect errors in the drift to errors in the output law. For Lipschitz scores, the resulting bound shows how dimension and desired accuracy affect the number of steps.
-
-### 6. ODE and flow-based generative models
+### 4. ODE and flow-based generative models
 
 We will then ask whether an ODE can make the same journey from noise to data. We will derive the probability flow ODE and show that it matches the reverse diffusion’s distribution at each time when both start from the same law. Flow matching gives another way to build such an ODE. We will interpolate between noise and data and use regression to learn how fast and in which direction points should move.
 
-### 7. Guidance and the Doob h-transform
+### 5. Guidance and the Doob h-transform
 
 So far the goal has been to generate an unconditional sample. We will now ask how to generate a sample with a specified label. Bayes’ rule gives a correction to the unconditional score, and we will see how classifier and classifier-free guidance obtain it. The Doob $h$-transform explains when the corrected dynamics give exact conditional samples. A Gaussian example will show what can happen when we amplify the correction.
 
-### 8. Discrete diffusion models
+### 6. Discrete diffusion models
 
 Finally, we will adapt noising and reversal to discrete data. On the Boolean cube, random coordinate flips move the distribution towards uniform, and the reverse jump rates depend on probability ratios between neighbouring states. We will learn these ratios with a denoising loss and use uniformisation to simulate the learned chain without discretising time. We will finish with masked diffusion for token sequences.
 
@@ -45,13 +37,13 @@ Please attend lectures and take notes. The lecture notes will be available at th
 | Week | Chapter                                             | Exercises                                  | Notebook                                                                     |
 | ---- | --------------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------- |
 | 1    | 1. Sampling in high dimension                       | [Sheet 1](exercises/exercises_chapter1.pdf) | [Sampling and the score](code/sampling_and_the_score.ipynb)                   |
-| 1    | 2. Langevin dynamics and the score                  | [Sheet 2](exercises/exercises_chapter2.pdf) | [Sampling and the score](code/sampling_and_the_score.ipynb)                   |
-| 2    | 3. Convergence of the Langevin diffusion and of ULA | to come                                    | [Langevin dynamics](code/langevin_dynamics.ipynb)                             |
-| 3    | 4. Noising and time reversal                        | to come                                    | [Time reversal](code/time_reversal.ipynb)                                     |
-| 4    | 5. Convergence of diffusion models                  | to come                                    | [Convergence of diffusion models](code/convergence_of_diffusion_models.ipynb) |
-| 5    | 6. ODE and flow-based generative models             | to come                                    | [Flows and guidance](code/flows_and_guidance.ipynb)                           |
-| 5    | 7. Guidance and the Doob h-transform                | to come                                    | [Flows and guidance](code/flows_and_guidance.ipynb)                           |
-| 5    | 8. Discrete diffusion models                        | to come                                    | ---                                                                          |
+| 1    | 2. Langevin dynamics                                | [Sheet 2](exercises/exercises_chapter2.pdf) | [Sampling and the score](code/sampling_and_the_score.ipynb)                   |
+| 3    | 3. Noising and time reversal                        | to come                                    | [Time reversal](code/time_reversal.ipynb)                                     |
+| 5    | 4. ODE and flow-based generative models             | to come                                    | [Flows and guidance](code/flows_and_guidance.ipynb)                           |
+| 5    | 5. Guidance and the Doob h-transform                | to come                                    | [Flows and guidance](code/flows_and_guidance.ipynb)                           |
+| 5    | 6. Discrete diffusion models                        | to come                                    | ---                                                                          |
+
+The [diffusion models in practice notebook](code/diffusion_models_in_practice.ipynb) compares sampling methods on Gaussian data and trains an unconditional diffusion model on MNIST.
 
 ## Prerequisites
 

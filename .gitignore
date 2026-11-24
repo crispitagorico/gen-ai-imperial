@@ -5,7 +5,7 @@ archive/
 # course; only the background slides and the chapter exercise sheets (without solutions) are
 # published. The combined
 # sheet exercises/exercises.pdf is built locally for cross-references only.
-# To release the notes, add: !lectures/lecture_notes.pdf, !lectures/chapter[1-8].pdf and
+# To release the notes, add: !lectures/lecture_notes.pdf, !lectures/chapter[1-6].pdf and
 # !lectures/background.pdf
 lectures/*
 !lectures/background_slides.pdf
