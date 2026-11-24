@@ -11,7 +11,7 @@ lectures/*
 !lectures/background_slides.pdf
 exercises/*
 # Chapter sheets are released as the course progresses: widen the range to publish more.
-!exercises/exercises_chapter1.pdf
+!exercises/exercises_chapter[12].pdf
 
 .DS_Store
 .vscode/
