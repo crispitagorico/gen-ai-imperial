@@ -4,6 +4,7 @@
 # Usage: ./build.sh            (from anywhere; outputs go to lectures/ and exercises/)
 set -euo pipefail
 cd "$(dirname "$0")"
+build_mode=${1:-}
 # Preserve .aux and .toc files for cross-document references and subsequent builds.
 # KEEP_AUX=1 ./build.sh keeps the auxiliary files, to inspect the logs.
 cleanup() {
@@ -13,7 +14,10 @@ cleanup() {
     -o -name '*.fls' -o -name '*.fdb_latexmk' -o -name '*.synctex.gz' -o -name '*.nav' \
     -o -name '*.snm' -o -name '*.idx' -o -name '*.ilg' -o -name '*.ind' -o -name '*.thm' \) \
     -exec rm -f {} +
-  rm -f exercises/exercises.pdf
+  # Workshop needs the combined exercise PDF for its preview.
+  if [ "$build_mode" != "--references-only" ]; then
+    rm -f exercises/exercises.pdf
+  fi
 }
 trap cleanup EXIT
 # run DIR ARGS...: run pdflatex inside DIR.
@@ -32,7 +36,7 @@ for _ in 1 2 3; do
   run lectures -jobname=lecture_notes lecture_notes.tex
 done
 # Fast editor build: refresh both documents' cross-references without chapter PDFs.
-if [ "${1:-}" = "--references-only" ]; then
+if [ "$build_mode" = "--references-only" ]; then
   exit 0
 fi
 # Appendix A as a standalone document, with the numbering of the notes.
