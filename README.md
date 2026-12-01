@@ -38,8 +38,8 @@ Please attend lectures and take notes. The lecture notes will be available at th
 | ---- | --------------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------- |
 | 1    | 1. Sampling in high dimension                       | [Sheet 1](exercises/exercises_chapter1.pdf) | [Sampling and the score](code/sampling_and_the_score.ipynb)                   |
 | 1    | 2. Langevin dynamics                                | [Sheet 2](exercises/exercises_chapter2.pdf) | [Sampling and the score](code/sampling_and_the_score.ipynb)                   |
-| 3    | 3. Noising and time reversal                        | to come                                    | [Time reversal](code/time_reversal.ipynb)                                     |
-| 5    | 4. ODE and flow-based generative models             | to come                                    | [Flows and guidance](code/flows_and_guidance.ipynb)                           |
+| 3    | 3. Noising and time reversal                        | [Sheet 3](exercises/exercises_chapter3.pdf) | [Time reversal](code/time_reversal.ipynb)                                     |
+| 5    | 4. ODE and flow-based generative models             | [Sheet 4](exercises/exercises_chapter4.pdf) | [Flows and guidance](code/flows_and_guidance.ipynb)                           |
 | 5    | 5. Guidance and the Doob h-transform                | to come                                    | [Flows and guidance](code/flows_and_guidance.ipynb)                           |
 | 5    | 6. Discrete diffusion models                        | to come                                    | ---                                                                          |
 
