@@ -19,6 +19,9 @@ exercises/*
 .venv/
 __pycache__/
 
+# Private instructor walkthroughs
+code/*_teaching_script.md
+
 # Notebooks: no downloaded data or trained networks
 code/**/data/
 code/**/checkpoints/
