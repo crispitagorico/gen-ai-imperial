@@ -26,10 +26,6 @@ We will then ask whether an ODE can make the same journey from noise to data. We
 
 So far the goal has been to generate an unconditional sample. We will now ask how to generate a sample with a specified label. Bayes’ rule gives a correction to the unconditional score, and we will see how classifier and classifier-free guidance obtain it. The Doob $h$-transform explains when the corrected dynamics give exact conditional samples. A Gaussian example will show what can happen when we amplify the correction.
 
-### 6. Discrete diffusion models
-
-Finally, we will adapt noising and reversal to discrete data. On the Boolean cube, random coordinate flips move the distribution towards uniform, and the reverse jump rates depend on probability ratios between neighbouring states. We will learn these ratios with a denoising loss and use uniformisation to simulate the learned chain without discretising time. We will finish with masked diffusion for token sequences.
-
 ## Course material
 
 Please attend lectures and take notes. The lecture notes will be available at the end of the course. Exercise sheets are released chapter by chapter and use the numbering in the notes.
@@ -41,7 +37,6 @@ Please attend lectures and take notes. The lecture notes will be available at th
 | 3    | 3. Noising and time reversal                        | [Sheet 3](exercises/exercises_chapter3.pdf) | [Time reversal](code/time_reversal.ipynb)                                     |
 | 5    | 4. ODE and flow-based generative models             | [Sheet 4](exercises/exercises_chapter4.pdf) | [Flows and guidance](code/flows_and_guidance.ipynb)                           |
 | 5    | 5. Guidance and the Doob h-transform                | to come                                    | [Flows and guidance](code/flows_and_guidance.ipynb)                           |
-| 5    | 6. Discrete diffusion models                        | to come                                    | ---                                                                          |
 
 The [diffusion models in practice notebook](code/diffusion_models_in_practice.ipynb) compares sampling methods on Gaussian data and trains an unconditional diffusion model on MNIST.
 
@@ -76,7 +71,6 @@ The oral exam accounts for 100% of the course grade.
 - S. Chen, S. Chewi, J. Li, Y. Li, A. Salim, A. R. Zhang. [Sampling is as easy as learning the score](https://arxiv.org/abs/2209.11215). ICLR 2023.
 - Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, M. Le. [Flow matching for generative modeling](https://arxiv.org/abs/2210.02747). ICLR 2023.
 - J. Ho, T. Salimans. [Classifier-free diffusion guidance](https://arxiv.org/abs/2207.12598). 2022.
-- A. Lou, C. Meng, S. Ermon. [Discrete diffusion modeling by estimating the ratios of the data distribution](https://arxiv.org/abs/2310.16834). ICML 2024.
 
 ## Acknowledgements
 

@@ -46,20 +46,20 @@ for _ in 1 2; do
   run lectures -jobname=background background.tex
 done
 # The notes chapter by chapter, with the numbering and cross-references of the full notes.
-for k in 1 2 3 4 5 6; do
+for k in 1 2 3 4 5; do
   for _ in 1 2; do
     run lectures -jobname=chapter$k "\def\chapteronly{$k}\input{lecture_notes}"
   done
 done
 # Chapter sheets and their solutions, using the numbering of the combined sheet.
-for k in 1 2 3 4 5 6; do
+for k in 1 2 3 4 5; do
   name=exercises_chapter$k
   for _ in 1 2; do
     run exercises -jobname=$name "\def\chapteronly{$k}\input{exercises}"
     run exercises -jobname=${name}_solutions "\def\chapteronly{$k}\def\withsolutions{}\input{exercises}"
   done
 done
-for f in lectures/lecture_notes lectures/chapter{1,2,3,4,5,6} lectures/background exercises/exercises exercises/exercises_chapter{1,2,3,4,5,6} exercises/exercises_chapter{1,2,3,4,5,6}_solutions; do
+for f in lectures/lecture_notes lectures/chapter{1,2,3,4,5} lectures/background exercises/exercises exercises/exercises_chapter{1,2,3,4,5} exercises/exercises_chapter{1,2,3,4,5}_solutions; do
   n=$(grep -cE "undefined|multiply defined" "$f.log" || true)
   echo "$f.pdf: $(pdfinfo "$f.pdf" | awk '/Pages/{print $2}') pages, $n reference warnings"
 done
