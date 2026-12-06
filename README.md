@@ -16,27 +16,22 @@ We will build that sampler using the score $\nabla\log\mu$, which points towards
 
 ### 3. Noising and time reversal
 
-We will use the Ornstein–Uhlenbeck process to gradually turn data into Gaussian noise. Tweedie’s formula explains the drift of the reverse process and how a network trained to predict noise can provide the score needed by the sampler. We will also state the time-reversal formula for general diffusions with noise that depends only on time. The [time reversal notebook](code/time_reversal.ipynb) compares Langevin dynamics and reverse OU on a two-component mixture.
+We will use the Ornstein–Uhlenbeck process to gradually turn data into Gaussian noise. Tweedie’s formula explains the drift of the reverse process and how a network trained to predict noise can provide the score needed by the sampler. We will also state the time-reversal formula for general diffusions with noise that depends only on time. Finally, we will condition the reverse sampler on a label. Bayes’ rule gives a correction to the unconditional score, which we estimate by classifier or classifier-free guidance. The [time reversal notebook](code/time_reversal.ipynb) compares Langevin dynamics and reverse OU on a two-component mixture.
 
 ### 4. ODE and flow-based generative models
 
 We will then ask whether an ODE can make the same journey from noise to data. We will derive the probability flow ODE and show that it matches the reverse diffusion’s distribution at each time when both start from the same law. Flow matching gives another way to build such an ODE. We will interpolate between noise and data and use regression to learn how fast and in which direction points should move.
 
-### 5. Guidance and the Doob h-transform
-
-So far the goal has been to generate an unconditional sample. We will now ask how to generate a sample with a specified label. Bayes’ rule gives a correction to the unconditional score, and we will see how classifier and classifier-free guidance obtain it. The Doob $h$-transform explains when the corrected dynamics give exact conditional samples. A Gaussian example will show what can happen when we amplify the correction.
-
 ## Course material
 
 Please attend lectures and take notes. The lecture notes will be available at the end of the course. Exercise sheets are released chapter by chapter and use the numbering in the notes.
 
-| Week | Chapter                                             | Exercises                                  | Notebook                                                                     |
-| ---- | --------------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------- |
-| 1    | 1. Sampling in high dimension                       | [Sheet 1](exercises/exercises_chapter1.pdf) | [Sampling and the score](code/sampling_and_the_score.ipynb)                   |
-| 1    | 2. Langevin dynamics                                | [Sheet 2](exercises/exercises_chapter2.pdf) | [Sampling and the score](code/sampling_and_the_score.ipynb)                   |
-| 3    | 3. Noising and time reversal                        | [Sheet 3](exercises/exercises_chapter3.pdf) | [Time reversal](code/time_reversal.ipynb)                                     |
-| 5    | 4. ODE and flow-based generative models             | [Sheet 4](exercises/exercises_chapter4.pdf) | [Flows and guidance](code/flows_and_guidance.ipynb)                           |
-| 5    | 5. Guidance and the Doob h-transform                | to come                                    | [Flows and guidance](code/flows_and_guidance.ipynb)                           |
+| Chapter                                 | Exercises                                  | Notebook                                                                           |
+| --------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------- |
+| 1. Sampling in high dimension           | [Sheet 1](exercises/exercises_chapter1.pdf) | [Sampling and the score](code/sampling_and_the_score.ipynb)                         |
+| 2. Langevin dynamics                    | [Sheet 2](exercises/exercises_chapter2.pdf) | [Sampling and the score](code/sampling_and_the_score.ipynb)                         |
+| 3. Noising and time reversal            | [Sheet 3](exercises/exercises_chapter3.pdf) | [Time reversal](code/time_reversal.ipynb), [guidance](code/flows_and_guidance.ipynb) |
+| 4. ODE and flow-based generative models | [Sheet 4](exercises/exercises_chapter4.pdf) | [Flows and guidance](code/flows_and_guidance.ipynb)                                 |
 
 The [diffusion models in practice notebook](code/diffusion_models_in_practice.ipynb) compares sampling methods on Gaussian data and trains an unconditional diffusion model on MNIST.
 
