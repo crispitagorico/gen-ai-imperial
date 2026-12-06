@@ -24,14 +24,14 @@ We will then ask whether an ODE can make the same journey from noise to data. We
 
 ## Course material
 
-Please attend lectures and take notes. The lecture notes will be available at the end of the course. Exercise sheets are released chapter by chapter and use the numbering in the notes.
+The [lecture notes](lectures/lecture_notes.pdf) collect all four chapters and the background appendix. Exercise sheets use the numbering in the notes.
 
-| Chapter                                 | Exercises                                  | Notebook                                                                           |
-| --------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------- |
-| 1. Sampling in high dimension           | [Sheet 1](exercises/exercises_chapter1.pdf) | [Sampling and the score](code/sampling_and_the_score.ipynb)                         |
-| 2. Langevin dynamics                    | [Sheet 2](exercises/exercises_chapter2.pdf) | [Sampling and the score](code/sampling_and_the_score.ipynb)                         |
-| 3. Noising and time reversal            | [Sheet 3](exercises/exercises_chapter3.pdf) | [Time reversal](code/time_reversal.ipynb), [guidance](code/flows_and_guidance.ipynb) |
-| 4. ODE and flow-based generative models | [Sheet 4](exercises/exercises_chapter4.pdf) | [Flows and guidance](code/flows_and_guidance.ipynb)                                 |
+| Chapter                                 | Exercises                                  | Solutions                                                     | Notebook                                                                           |
+| --------------------------------------- | ------------------------------------------ | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| 1. Sampling in high dimension           | [Sheet 1](exercises/exercises_chapter1.pdf) | [Solutions 1](exercises/exercises_chapter1_solutions.pdf)      | [Sampling and the score](code/sampling_and_the_score.ipynb)                         |
+| 2. Langevin dynamics                    | [Sheet 2](exercises/exercises_chapter2.pdf) | [Solutions 2](exercises/exercises_chapter2_solutions.pdf)      | [Sampling and the score](code/sampling_and_the_score.ipynb)                         |
+| 3. Noising and time reversal            | [Sheet 3](exercises/exercises_chapter3.pdf) | —                                                             | [Time reversal](code/time_reversal.ipynb), [guidance](code/flows_and_guidance.ipynb) |
+| 4. ODE and flow-based generative models | [Sheet 4](exercises/exercises_chapter4.pdf) | —                                                             | [Flows and guidance](code/flows_and_guidance.ipynb)                                 |
 
 The [diffusion models in practice notebook](code/diffusion_models_in_practice.ipynb) compares sampling methods on Gaussian data and trains an unconditional diffusion model on MNIST.
 

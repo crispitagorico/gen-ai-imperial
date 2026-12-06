@@ -1,17 +1,16 @@
 # Private material: kept locally, never pushed
 archive/
 
-# Lecture notes: sources and the notes PDF stay private until the end of the
-# course; only the background slides and the chapter exercise sheets (without solutions) are
-# published. The combined
-# sheet exercises/exercises.pdf is built locally for cross-references only.
-# To release the notes, add: !lectures/lecture_notes.pdf, !lectures/chapter[1-4].pdf and
-# !lectures/background.pdf
+# Publish the lecture PDFs and keep their LaTeX sources and build files local.
 lectures/*
 !lectures/background_slides.pdf
+!lectures/background.pdf
+!lectures/lecture_notes.pdf
+!lectures/chapter[1-4].pdf
+# The combined exercise sheet is built locally for cross-references.
 exercises/*
-# Chapter exercise sheets are published without solutions.
 !exercises/exercises_chapter[1-4].pdf
+!exercises/exercises_chapter[1-2]_solutions.pdf
 
 .DS_Store
 .vscode/
