@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build the lecture notes (in full and chapter by chapter), the standalone background appendix, the per-chapter exercise sheets
-# and the private solutions.
+# and their solutions.
 # Usage: ./build.sh            (from anywhere; outputs go to lectures/ and exercises/)
 set -euo pipefail
 cd "$(dirname "$0")"

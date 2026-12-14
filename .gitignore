@@ -10,7 +10,7 @@ lectures/*
 # The combined exercise sheet is built locally for cross-references.
 exercises/*
 !exercises/exercises_chapter[1-4].pdf
-!exercises/exercises_chapter[1-2]_solutions.pdf
+!exercises/exercises_chapter[1-4]_solutions.pdf
 
 .DS_Store
 .vscode/
